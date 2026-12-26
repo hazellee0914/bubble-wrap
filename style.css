@@ -1,0 +1,160 @@
+/* 뽁뽁이 터뜨리기 - 스타일 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: sans-serif;
+  background: #eaf6ff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+header { text-align: center; margin-bottom: 12px; }
+h1 { font-size: 28px; color: #1a4a6b; }
+#count { margin-top: 4px; color: #4a7a9b; font-size: 16px; }
+#board {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  width: min(92vw, 420px);
+}
+/* 뽁뽁이 한 알: 볼록한 원 */
+.bubble {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #bfe6ff 45%, #7ec3ef 100%);
+  box-shadow: 0 4px 8px rgba(30, 90, 140, .25), inset 0 -3px 6px rgba(30, 90, 140, .2);
+  transition: transform .08s;
+}
+.bubble:active { transform: scale(.92); }
+/* 터진 뽁뽁이: 납작하고 흐리게 */
+.bubble.popped {
+  background: radial-gradient(circle at 50% 50%, #d7eefc 0%, #a9d4f2 100%);
+  box-shadow: inset 0 2px 6px rgba(30, 90, 140, .35);
+  transform: scale(.88);
+  cursor: default;
+}
+footer { margin-top: 16px; }
+#reset {
+  font-size: 18px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background: #ff8fab;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 단계별 모양·색 */
+.bubble.stage2 { border-radius: 0; clip-path: polygon(50% 100%, 0% 35%, 15% 5%, 50% 25%, 85% 5%, 100% 35%); background: radial-gradient(circle at 35% 30%, #fff 0%, #ffc2d4 45%, #ff8fab 100%); }
+.bubble.stage3 { border-radius: 0; clip-path: polygon(50% 0%, 62% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 38% 35%); background: radial-gradient(circle at 40% 35%, #fff 0%, #ffe29a 45%, #ffb703 100%); }
+.bubble.stage4 { background: radial-gradient(circle at 35% 30%, #fff 0%, #d8bbff 45%, #9d6bff 100%); }
+.bubble.stage5 { background: radial-gradient(circle at 35% 30%, #fff 0%, #ffe5ec 45%, #ffb3c6 100%); font-size: 30px; line-height: 1; }
+
+/* 3D 느낌: 진한 색 + 그림자 + 광택 */
+body { background: linear-gradient(180deg, #cfeaff, #eaf6ff); }
+.bubble { filter: drop-shadow(0 6px 6px rgba(30,90,140,.35)); }
+.bubble.stage2 { background: radial-gradient(circle at 35% 25%, #fff 0%, #ff8fab 35%, #e75480 100%); }
+.bubble.stage3 { background: radial-gradient(circle at 40% 30%, #fff8d6 0%, #ffd60a 40%, #f59e0b 100%); }
+.bubble.stage4 { background: radial-gradient(circle at 35% 25%, #fff 0%, #c77dff 40%, #7b2cbf 100%); }
+.bubble.popped { filter: none; opacity: .45; }
+
+/* 5단계: 토끼 모양 자체가 뽁뽁이 */
+.bubble.stage5 {
+  background: none;
+  box-shadow: none;
+  font-size: 52px;
+  filter: drop-shadow(0 6px 5px rgba(120,60,90,.35));
+}
+.bubble.stage5.popped { opacity: .3; transform: scale(.8); }
+
+/* 모든 단계: 동물 모양 자체가 뽁뽁이 */
+.bubble[class*="stage"], .bubble {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  clip-path: none;
+  font-size: 52px;
+  line-height: 1;
+  filter: drop-shadow(0 6px 5px rgba(60,60,90,.35));
+}
+.bubble.popped { opacity: .3; transform: scale(.8); filter: none; }
+
+/* 동물 모양 자체가 뽁뽁이 (SVG 실루엣) */
+.bubble { font-size: 0; background-size: contain; background-repeat: no-repeat; background-position: center; }
+.bubble.stage1 { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpolygon%20points%3D%2722%2C38%2028%2C8%2048%2C28%27%20fill%3D%27%23ffb703%27/%3E%3Cpolygon%20points%3D%2778%2C38%2072%2C8%2052%2C28%27%20fill%3D%27%23ffb703%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2758%27%20r%3D%2734%27%20fill%3D%27%23ffb703%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2755%27%20r%3D%274%27%20fill%3D%27%23333%27/%3E%3Ccircle%20cx%3D%2762%27%20cy%3D%2755%27%20r%3D%274%27%20fill%3D%27%23333%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2766%27%20rx%3D%275%27%20ry%3D%274%27%20fill%3D%27%23e75480%27/%3E%3C/svg%3E"); }
+.bubble.stage2 { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cellipse%20cx%3D%2718%27%20cy%3D%2745%27%20rx%3D%2712%27%20ry%3D%2724%27%20fill%3D%27%239c6644%27/%3E%3Cellipse%20cx%3D%2782%27%20cy%3D%2745%27%20rx%3D%2712%27%20ry%3D%2724%27%20fill%3D%27%239c6644%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2758%27%20r%3D%2734%27%20fill%3D%27%23d4a373%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2755%27%20r%3D%274%27%20fill%3D%27%23333%27/%3E%3Ccircle%20cx%3D%2762%27%20cy%3D%2755%27%20r%3D%274%27%20fill%3D%27%23333%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2766%27%20rx%3D%275%27%20ry%3D%274%27%20fill%3D%27%23e75480%27/%3E%3C/svg%3E"); }
+.bubble.stage3 { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cellipse%20cx%3D%2735%27%20cy%3D%2720%27%20rx%3D%2710%27%20ry%3D%2720%27%20fill%3D%27%23ffc2d4%27/%3E%3Cellipse%20cx%3D%2765%27%20cy%3D%2720%27%20rx%3D%2710%27%20ry%3D%2720%27%20fill%3D%27%23ffc2d4%27/%3E%3Cellipse%20cx%3D%2735%27%20cy%3D%2722%27%20rx%3D%275%27%20ry%3D%2713%27%20fill%3D%27%23ff8fab%27/%3E%3Cellipse%20cx%3D%2765%27%20cy%3D%2722%27%20rx%3D%275%27%20ry%3D%2713%27%20fill%3D%27%23ff8fab%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2758%27%20r%3D%2734%27%20fill%3D%27%23ffc2d4%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2755%27%20r%3D%274%27%20fill%3D%27%23333%27/%3E%3Ccircle%20cx%3D%2762%27%20cy%3D%2755%27%20r%3D%274%27%20fill%3D%27%23333%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2766%27%20rx%3D%275%27%20ry%3D%274%27%20fill%3D%27%23e75480%27/%3E%3C/svg%3E"); }
+.bubble.stage4 { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2730%27%20r%3D%2714%27%20fill%3D%27%23b08968%27/%3E%3Ccircle%20cx%3D%2776%27%20cy%3D%2730%27%20r%3D%2714%27%20fill%3D%27%23b08968%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2730%27%20r%3D%277%27%20fill%3D%27%23e6ccb2%27/%3E%3Ccircle%20cx%3D%2776%27%20cy%3D%2730%27%20r%3D%277%27%20fill%3D%27%23e6ccb2%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2758%27%20r%3D%2734%27%20fill%3D%27%23b08968%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2755%27%20r%3D%274%27%20fill%3D%27%23333%27/%3E%3Ccircle%20cx%3D%2762%27%20cy%3D%2755%27%20r%3D%274%27%20fill%3D%27%23333%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2766%27%20rx%3D%275%27%20ry%3D%274%27%20fill%3D%27%23e75480%27/%3E%3C/svg%3E"); }
+.bubble.stage5 { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2730%27%20r%3D%2714%27%20fill%3D%27%23333%27/%3E%3Ccircle%20cx%3D%2776%27%20cy%3D%2730%27%20r%3D%2714%27%20fill%3D%27%23333%27/%3E%3Cellipse%20cx%3D%2738%27%20cy%3D%2755%27%20rx%3D%278%27%20ry%3D%2710%27%20fill%3D%27%23333%27/%3E%3Cellipse%20cx%3D%2762%27%20cy%3D%2755%27%20rx%3D%278%27%20ry%3D%2710%27%20fill%3D%27%23333%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2758%27%20r%3D%2734%27%20fill%3D%27%23ffffff%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2755%27%20r%3D%274%27%20fill%3D%27%23333%27/%3E%3Ccircle%20cx%3D%2762%27%20cy%3D%2755%27%20r%3D%274%27%20fill%3D%27%23333%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2766%27%20rx%3D%275%27%20ry%3D%274%27%20fill%3D%27%23e75480%27/%3E%3C/svg%3E"); }
+.bubble:not([class*='stage']) { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpolygon%20points%3D%2722%2C38%2028%2C8%2048%2C28%27%20fill%3D%27%23ffb703%27/%3E%3Cpolygon%20points%3D%2778%2C38%2072%2C8%2052%2C28%27%20fill%3D%27%23ffb703%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2758%27%20r%3D%2734%27%20fill%3D%27%23ffb703%27/%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2755%27%20r%3D%274%27%20fill%3D%27%23333%27/%3E%3Ccircle%20cx%3D%2762%27%20cy%3D%2755%27%20r%3D%274%27%20fill%3D%27%23333%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2766%27%20rx%3D%275%27%20ry%3D%274%27%20fill%3D%27%23e75480%27/%3E%3C/svg%3E"); }
+
+.bubble.stage1, .bubble:not([class*="stage"]) { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpolygon%20points%3D%2714%2C42%2020%2C10%2044%2C30%27%20fill%3D%27%23ffb703%27/%3E%3Cpolygon%20points%3D%2786%2C42%2080%2C10%2056%2C30%27%20fill%3D%27%23ffb703%27/%3E%3Cpolygon%20points%3D%2720%2C36%2024%2C20%2038%2C30%27%20fill%3D%27%23ff8fab%27/%3E%3Cpolygon%20points%3D%2780%2C36%2076%2C20%2062%2C30%27%20fill%3D%27%23ff8fab%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2760%27%20rx%3D%2740%27%20ry%3D%2734%27%20fill%3D%27%23ffb703%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2757%27%20r%3D%274.5%27%20fill%3D%27%23333%27/%3E%3Ccircle%20cx%3D%2764%27%20cy%3D%2757%27%20r%3D%274.5%27%20fill%3D%27%23333%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2767%27%20rx%3D%275%27%20ry%3D%274%27%20fill%3D%27%23e75480%27/%3E%3Cpath%20d%3D%27M50%2071%20Q44%2077%2038%2074%20M50%2071%20Q56%2077%2062%2074%27%20stroke%3D%27%23333%27%20fill%3D%27none%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M8%2062%20L28%2064%20M10%2074%20L28%2070%20M92%2062%20L72%2064%20M90%2074%20L72%2070%27%20stroke%3D%27%23c77d0a%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E"); }
+.bubble { background-size: 108% 108%; }
+
+/* 최종: 판은 동물 모양, 뽁뽁이는 동그란 알 */
+.bubble, .bubble[class*="stage"] {
+  font-size: 0;
+  border-radius: 50%;
+  clip-path: none;
+  background-image: none;
+  background: radial-gradient(circle at 35% 28%, #ffffff 0%, #ffd166 38%, #f59e0b 100%);
+  box-shadow: 0 5px 7px rgba(120,70,0,.3), inset 0 -3px 6px rgba(120,70,0,.25);
+  filter: none;
+}
+.bubble.stage2 { background: radial-gradient(circle at 35% 28%, #fff 0%, #e6ccb2 38%, #b08968 100%); }
+.bubble.stage3 { background: radial-gradient(circle at 35% 28%, #fff 0%, #ffc2d4 38%, #ff8fab 100%); }
+.bubble.stage4 { background: radial-gradient(circle at 35% 28%, #fff 0%, #d8bbff 38%, #9d6bff 100%); }
+.bubble.stage5 { background: radial-gradient(circle at 35% 28%, #fff 0%, #caf0f8 38%, #48cae4 100%); }
+.bubble.popped { opacity: .35; transform: scale(.82); box-shadow: inset 0 2px 6px rgba(0,0,0,.3); }
+
+/* 판은 직사각형, 알은 동물 이모지 */
+.bubble, .bubble[class*="stage"] {
+  font-size: 52px;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 6px 5px rgba(60,60,90,.35));
+}
+.bubble.popped { opacity: .3; transform: scale(.8); filter: none; }
+
+/* 영상 속 모습처럼: 따뜻한 배경 + 노란 동그라미 위 동물 */
+body { background: linear-gradient(180deg, #fff7e6, #ffe8cc); }
+.bubble, .bubble[class*="stage"] {
+  background: radial-gradient(circle at 35% 28%, #fffbe6 0%, #ffd166 45%, #f59e0b 100%);
+  border-radius: 50%;
+  box-shadow: 0 5px 7px rgba(120,70,0,.3), inset 0 -3px 6px rgba(120,70,0,.25);
+  font-size: 40px;
+}
+.bubble.popped { opacity: .35; transform: scale(.82); }
+
+/* 귀엽게: 동그라미 빼고 동물 크게, 파스텔 배경 */
+body { background: linear-gradient(180deg, #fff0f5, #ffe4ec); }
+.bubble, .bubble[class*="stage"] {
+  background: none;
+  box-shadow: none;
+  font-size: 58px;
+  filter: drop-shadow(0 6px 5px rgba(190,90,130,.35));
+}
+.bubble.popped { opacity: .3; transform: scale(.8); filter: none; }
+
+/* 영상 속 귀여운 동물 뽁뽁이 그림 사용 */
+body { background: linear-gradient(180deg, #8fd8ff, #c9efff); }
+.bubble, .bubble[class*="stage"] {
+  font-size: 0;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 5px 8px rgba(40,110,160,.35);
+  filter: none;
+}
+.bubble.stage1, .bubble:not([class*="stage"]) { background-image: url("cat.webp"); }
+.bubble.stage2 { background-image: url("dog.webp"); }
+.bubble.stage3 { background-image: url("rabbit.webp"); }
+.bubble.stage4 { background-image: url("bear.webp"); }
+.bubble.stage5 { background-image: url("panda.webp"); }
+.bubble.popped { opacity: .35; transform: scale(.82); }
